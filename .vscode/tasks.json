@@ -1,0 +1,64 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run HelloServiceAgent",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m uvicorn a2a.hello_service_agent:app --host 127.0.0.1 --port 9999",
+      "isBackground": true,
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": {
+        "pattern": [{ "regexp": "^.*$", "file": 0, "location": 1, "message": 2 }],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": "Application startup complete|Uvicorn running on"
+        }
+      }
+    },
+    {
+      "label": "Run CoordinatorAgent",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m a2a.coordinator_agent --prompt \"hello from coordinator\"",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run UsageAnalysisAgent (Agent 2 — port 9998)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m uvicorn a2a.usage_analysis_agent:app --host 127.0.0.1 --port 9998",
+      "isBackground": true,
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": {
+        "pattern": [{ "regexp": "^.*$", "file": 0, "location": 1, "message": 2 }],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": "Application startup complete|Uvicorn running on"
+        }
+      }
+    },
+    {
+      "label": "Run BillingOrchestratorAgent (Agent 1 — port 9999)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m uvicorn a2a.billing_orchestrator_agent:app --host 127.0.0.1 --port 9999",
+      "isBackground": true,
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": {
+        "pattern": [{ "regexp": "^.*$", "file": 0, "location": 1, "message": 2 }],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": "Application startup complete|Uvicorn running on"
+        }
+      }
+    },
+    {
+      "label": "Run Billing Demo Client",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m a2a.billing_demo_client",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

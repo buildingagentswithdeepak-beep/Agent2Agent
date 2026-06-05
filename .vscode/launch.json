@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug HelloServiceAgent",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "a2a.hello_service_agent:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "9999"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Debug CoordinatorAgent",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "a2a.coordinator_agent",
+      "args": [
+        "--prompt",
+        "hello from coordinator"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}
